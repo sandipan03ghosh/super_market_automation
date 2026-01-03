@@ -1,0 +1,45 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+.eggs/
+.Python
+build/
+dist/
+*.log
+
+# Virtualenv
+env/
+venv/
+.venv/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+*.mo
+*.pot
+
+# Env / secrets
+.env
+*.env
+dashboard/GOOGLE_API_KEY
+
+# Coverage / test
+htmlcov/
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/

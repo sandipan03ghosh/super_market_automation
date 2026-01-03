@@ -1,0 +1,49 @@
+{% extends 'partials/base.html'%}
+{% block title %} Cart Page {% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+<!--Table-->
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="text-center">Cart</h1>
+            {% if cart %}
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_orders %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.order_quantity }}</td>
+                        <td>{{ item.product.selling_price }}</td>
+                        <td>{% widthratio item.product.selling_price 1 item.order_quantity %}
+                        </td>
+                        <td>
+                            <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-danger">Remove</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <a href="{% url 'clear_cart' %}" class="btn btn-danger">Clear Cart</a>
+            <a href="{% url 'to-counter' %}" class="btn btn-primary">Take to Counter</a>
+            {% else %}
+            {% comment %} A warning that the cart is empty in bootstrap add a padding {% endcomment %}
+            <div class="alert alert-warning mt-5" role="alert">
+                <strong>Warning!</strong> Your cart is empty.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
